@@ -1,0 +1,9 @@
+# Build artifacts
+syswatch
+syswatch.exe
+*.o
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.log

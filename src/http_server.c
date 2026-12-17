@@ -183,6 +183,21 @@ static void handle_alerts(sock_t client) {
     free(json);
 }
 
+static void handle_get_config(sock_t client) {
+    watchdog_config_t wc;
+    watchdog_get_config(&wc);
+    char json[256];
+    int n = snprintf(json, sizeof(json),
+        "{\"cpu_threshold\":%.2f,\"mem_threshold\":%.2f,\"temp_threshold\":%.2f,\"enabled\":%s}",
+        wc.cpu_threshold, wc.mem_threshold, wc.temp_threshold,
+        wc.enabled ? "true" : "false");
+    if (n < 0 || (size_t)n >= sizeof(json)) {
+        send_response(client, 500, "application/json", "{\"error\":\"json buffer overflow\"}");
+        return;
+    }
+    send_response(client, 200, "application/json", json);
+}
+
 static void handle_client(sock_t client_sock) {
     char buf[4096];
     memset(buf, 0, sizeof(buf));
@@ -211,6 +226,8 @@ static void handle_client(sock_t client_sock) {
             handle_metrics(client_sock);
         } else if (strcmp(path, "/api/alerts") == 0) {
             handle_alerts(client_sock);
+        } else if (strcmp(path, "/api/config") == 0) {
+            handle_get_config(client_sock);
         } else {
             send_response(client_sock, 404, "text/plain", "Not found\n");
         }

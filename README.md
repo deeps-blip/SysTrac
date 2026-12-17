@@ -47,6 +47,7 @@ Then open http://localhost:8080 in your browser.
 - `GET /` — Live dashboard HTML
 - `GET /api/metrics` — Current system metrics (JSON)
 - `GET /api/alerts` — Active watchdog alerts (JSON)
+- `GET /api/config` — Current watchdog thresholds (JSON)
 - `POST /api/alerts/clear` — Clear all alerts
 - `POST /api/config` — Update thresholds (form body: `cpu_threshold=80&mem_threshold=90&temp_threshold=80`)
 
